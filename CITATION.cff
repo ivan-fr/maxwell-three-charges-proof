@@ -10,6 +10,17 @@ authors:
     affiliation: "Independent Researcher"
     orcid: "https://orcid.org/0009-0004-4124-1465"
 repository-code: "https://github.com/ivan-fr/maxwell-three-charges-proof"
+doi: "10.5281/zenodo.25069237"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25069237"
+    description: "Zenodo version DOI"
+  - type: doi
+    value: "10.5281/zenodo.25069236"
+    description: "Zenodo concept DOI"
+  - type: other
+    value: "hexagon:2612.01132"
+    description: "HexagonMath preprint identifier"
 keywords:
   - "Maxwell's conjecture"
   - "electrostatic equilibria"

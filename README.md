@@ -1,8 +1,12 @@
 # Proof of Maxwell's Conjecture for Three Positive Point Charges
 
 [![CI](https://github.com/ivan-fr/maxwell-three-charges-proof/actions/workflows/ci.yml/badge.svg)](https://github.com/ivan-fr/maxwell-three-charges-proof/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25069237.svg)](https://doi.org/10.5281/zenodo.25069237)
+[![HexagonMath](https://img.shields.io/badge/HexagonMath-2612.01132-purple.svg)](https://hexagonmath.org/2612.01132)
+[![Preprint PDF](https://img.shields.io/badge/Preprint-PDF-blue.svg)](paper/main.pdf)
 
-**Author:** Ivan Besevic (Independent Researcher, ORCID: [0009-0004-4124-1465](https://orcid.org/0009-0004-4124-1465))
+**Author:** Ivan Besevic (Independent Researcher, ORCID: [0009-0004-4124-1465](https://orcid.org/0009-0004-4124-1465))  
+**Archive & Preprint:** Zenodo [`10.5281/zenodo.25069237`](https://zenodo.org/records/25069237) (Concept DOI [`10.5281/zenodo.25069236`](https://doi.org/10.5281/zenodo.25069236)) | HexagonMath [`hexagon:2612.01132`](https://hexagonmath.org/2612.01132) | [paper/main.pdf](paper/main.pdf)
 
 ## Main Result
 
