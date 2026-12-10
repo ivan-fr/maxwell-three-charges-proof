@@ -1,0 +1,89 @@
+name: Triple-Certified Maxwell n=3 Proof Verification
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  lean4-proof:
+    name: "Engine 1: Pure-Kernel Lean 4.36.0 + Axiom Audit"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Build Lean 4.36.0 proof (zero Mathlib)
+        working-directory: lean
+        run: |
+          lean --version
+          lake build
+      - name: Strict Kernel Axiom Audit (no sorryAx, no native_decide)
+        working-directory: lean
+        run: |
+          lake env lean CheckAxioms.lean > axioms.txt
+          cat axioms.txt
+          if grep -Eq "sorryAx|ofReduceBool|trustCompiler" axioms.txt; then
+            echo "FATAL: forbidden axiom detected!"
+            exit 1
+          fi
+          echo "AXIOM_AUDIT_PASS"
+
+  c99-verifier:
+    name: "Engine 2: Standalone C99 IEEE-754 Outward-Rounded 4D Verifier"
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        patch: [1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile C99 verifier (zero external deps, strict rounding)
+        run: |
+          gcc -std=c99 -O2 -fno-fast-math -ffp-contract=off -frounding-math \
+              -Wall -Wextra -Werror -pthread c/verify_maxwell3.c -lm -o verify_maxwell3
+      - name: Run 100%-coverage certification for Patch ${{ matrix.patch }}
+        run: |
+          ./verify_maxwell3 --patch ${{ matrix.patch }} --threads $(nproc)
+
+  julia-arb-verifier:
+    name: "Engine 3: Julia 1.11 FLINT-Arb (Patch ${{ matrix.patch }}, Shard ${{ matrix.shard }}/8)"
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        patch: [1, 2]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: '1.11'
+      - name: Install Arblib.jl
+        run: |
+          julia -e 'using Pkg; Pkg.add("Arblib"); Pkg.precompile()'
+      - name: Run FLINT-Arb ball-arithmetic shard ${{ matrix.shard }}/8 of Patch ${{ matrix.patch }}
+        run: |
+          julia --threads=auto julia/verify_maxwell3_arb.jl --patch ${{ matrix.patch }} --shard ${{ matrix.shard }}/8
+
+  latex-paper:
+    name: "LaTeX Paper Build & ASCII Hygiene"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify pure 7-bit ASCII paper source
+        run: |
+          if LC_ALL=C grep -n '[^ -~]' paper/main.tex; then
+            echo "FATAL: non-ASCII characters in paper/main.tex"
+            exit 1
+          fi
+          echo "PURE_ASCII_OK"
+      - name: Install tectonic and compile paper/main.tex
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh
+          ./tectonic paper/main.tex
+          ls -lh paper/main.pdf

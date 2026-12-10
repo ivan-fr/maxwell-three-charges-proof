@@ -1,0 +1,9 @@
+name = "Maxwell3"
+version = "0.1.0"
+defaultTargets = ["Maxwell3", "CheckAxioms"]
+
+[[lean_lib]]
+name = "Maxwell3"
+
+[[lean_lib]]
+name = "CheckAxioms"

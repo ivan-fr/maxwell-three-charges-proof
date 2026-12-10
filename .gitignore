@@ -1,0 +1,21 @@
+# Local build artifacts & scratch (never publish)
+*.o
+*.out
+verifier_c/verify_maxwell3
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+lean/.lake/
+.DS_Store
+
+# Private local discovery engines & experiments (never publish)
+rust/
+engine/
+private/
+search/
+scratch/
+*.local.*
