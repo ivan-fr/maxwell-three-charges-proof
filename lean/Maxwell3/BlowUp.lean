@@ -150,8 +150,9 @@ theorem blowup_factorization {R : Type} [CommRing R] (eps c s u eta : R) :
   intro env5 x y x3 y3 env4 e2 e6 s2 s4
   have hcirc := circumcircle_identity x y x3 y3
   have hstew := stewart_identity x y x3 y3
-  dsimp only at hcirc hstew
-  rw [hcirc]
+  have hcirc' : evalExpr env4 pDeltaExpr = evalExpr env4 pTwoTermExpr := hcirc
+  have hstew' : evalExpr env4 hCircExpr = evalExpr env4 hStewartExpr := hstew
+  rw [hcirc']
   have hL1 := ring_eq_of_norm env5 buL1 (.mul (.mul bEps bS) bB) norm_buL1
   have hL2 := ring_eq_of_norm env5 buL2 (.mul (.mul (.mul bEps bEps) bS) bA) norm_buL2
   have hL3 := ring_eq_of_norm env5 buL3 (.mul (.mul bEps bS) bEta) norm_buL3
@@ -179,15 +180,23 @@ theorem blowup_factorization {R : Type} [CommRing R] (eps c s u eta : R) :
     rw [hR3]
     change CommRing.mul (CommRing.mul (CommRing.mul eps eps) (CommRing.mul s s)) (evalExpr env5 bR3) = _
     rw [CommRing.mul_swap_mid eps eps s s]
-  dsimp only [pTwoTermExpr, evalExpr, env4, cx, cy, cx3, cy3,
-              cL1, cL2, cL3, cr1s, cr2s, cr3s]
-  rw [hstew]
-  dsimp only [hStewartExpr, evalExpr, env4, cL1, cL2, cL3, cr1s, cr2s, cr3s]
-  change evalExpr env5
-    (.add (.mul (.const (-2)) (.mul (.mul by3E by3E) (.mul (.mul buR1s buR2s) buR3s)))
-          (.mul (.const 9) (.mul (.mul (.mul buL1 buL2) buL3)
-            (.add (.add (.mul buL1 buR1s) (.mul buL2 buR2s)) (.mul buL3 buR3s))))) = _
-  dsimp only [evalExpr]
+  change CommRing.add
+    (CommRing.mul (CommRing.ofInt (-2))
+      (CommRing.mul (CommRing.mul (evalExpr env5 by3E) (evalExpr env5 by3E))
+                    (CommRing.mul (CommRing.mul (evalExpr env5 buR1s) (evalExpr env5 buR2s)) (evalExpr env5 buR3s))))
+    (CommRing.mul (CommRing.ofInt 9)
+      (CommRing.mul (CommRing.mul (CommRing.mul (evalExpr env5 buL1) (evalExpr env5 buL2)) (evalExpr env5 buL3))
+                    (evalExpr env4 hCircExpr))) = _
+  rw [hstew']
+  change CommRing.add
+    (CommRing.mul (CommRing.ofInt (-2))
+      (CommRing.mul (CommRing.mul (evalExpr env5 by3E) (evalExpr env5 by3E))
+                    (CommRing.mul (CommRing.mul (evalExpr env5 buR1s) (evalExpr env5 buR2s)) (evalExpr env5 buR3s))))
+    (CommRing.mul (CommRing.ofInt 9)
+      (CommRing.mul (CommRing.mul (CommRing.mul (evalExpr env5 buL1) (evalExpr env5 buL2)) (evalExpr env5 buL3))
+                    (CommRing.add (CommRing.add (CommRing.mul (evalExpr env5 buL1) (evalExpr env5 buR1s))
+                                                (CommRing.mul (evalExpr env5 buL2) (evalExpr env5 buR2s)))
+                                  (CommRing.mul (evalExpr env5 buL3) (evalExpr env5 buR3s))))) = _
   rw [hL1, hL2', hL3, hR1, hR2, hR3']
   exact habs
 
