@@ -195,8 +195,10 @@ theorem barycentric_proportionality {R : Type} [CommRing R]
         (CommRing.mul x3
           (CommRing.add (CommRing.add (CommRing.mul w1 y) (CommRing.mul w2 y))
                         (CommRing.mul w3 (CommRing.sub y y3)))) at h
-    rw [hx, hy, CommRing.mul_zero, CommRing.mul_zero, CommRing.sub,
-        CommRing.neg_zero, CommRing.add_zero] at h
+    rw [hx, hy, CommRing.mul_zero, CommRing.mul_zero] at h
+    have h0 : CommRing.sub (CommRing.zero : R) CommRing.zero = CommRing.zero := by
+      unfold CommRing.sub; rw [CommRing.neg_zero, CommRing.add_zero]
+    rw [h0] at h
     exact (CommRing.sub_eq_zero_iff _ _).1 h
   · have h := ring_eq_of_norm env (.sub (.mul bW bL3) (.mul bY3 bW3)) bEqY norm_bary_L3
     change CommRing.sub (CommRing.mul (CommRing.add (CommRing.add w1 w2) w3) y) (CommRing.mul y3 w3) =
