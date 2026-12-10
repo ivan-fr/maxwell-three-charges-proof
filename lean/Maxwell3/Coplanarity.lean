@@ -78,8 +78,17 @@ theorem coplanarity_elim_w2 {R : Type} [CommRing R]
     | 0 => w1 | 1 => w2 | 2 => w3 | 3 => x | 4 => y
     | 5 => z  | 6 => x2 | 7 => y2 | 8 => x3 | _ => y3
   have h := ring_eq_of_norm env (.mul (.mul detExpr vW2) vZ) elimW2Rhs norm_elim_w2
-  dsimp [evalExpr, detExpr, elimW2Rhs, eqXExpr, eqYExpr, eqZExpr,
-         vW1, vW2, vW3, vX, vY, vZ, vX2, vY2, vX3, vY3, env] at h
+  change CommRing.mul (CommRing.mul (CommRing.sub (CommRing.mul x2 y3) (CommRing.mul y2 x3)) w2) z =
+    CommRing.add
+      (CommRing.sub
+        (CommRing.mul (CommRing.sub (CommRing.mul y3 x) (CommRing.mul x3 y))
+          (CommRing.mul (CommRing.add (CommRing.add w1 w2) w3) z))
+        (CommRing.mul (CommRing.mul y3 z)
+          (CommRing.add (CommRing.add (CommRing.mul w1 x) (CommRing.mul w2 (CommRing.sub x x2)))
+                        (CommRing.mul w3 (CommRing.sub x x3)))))
+      (CommRing.mul (CommRing.mul x3 z)
+        (CommRing.add (CommRing.add (CommRing.mul w1 y) (CommRing.mul w2 (CommRing.sub y y2)))
+                      (CommRing.mul w3 (CommRing.sub y y3)))) at h
   rw [h, hx, hy, hz, CommRing.mul_zero, CommRing.mul_zero, CommRing.mul_zero,
       CommRing.sub, CommRing.neg_zero, CommRing.add_zero, CommRing.add_zero]
 
@@ -156,17 +165,43 @@ theorem barycentric_proportionality {R : Type} [CommRing R]
   refine ⟨?_, ?_, ?_⟩
   · have h := ring_eq_of_norm env (.sub (.mul bW bL1) (.mul bY3 bW1))
                 (.add (.mul (.sub bX3 (.const 1)) bEqY) (.neg (.mul bY3 bEqX))) norm_bary_L1
-    dsimp [evalExpr, bW, bL1, bEqX, bEqY, bW1, bW2, bW3, bX, bY, bX3, bY3, env] at h
+    change CommRing.sub
+        (CommRing.mul (CommRing.add (CommRing.add w1 w2) w3)
+          (CommRing.add (CommRing.mul (CommRing.sub (CommRing.ofInt 1) x) y3)
+                        (CommRing.mul (CommRing.sub x3 (CommRing.ofInt 1)) y)))
+        (CommRing.mul y3 w1) =
+      CommRing.add
+        (CommRing.mul (CommRing.sub x3 (CommRing.ofInt 1))
+          (CommRing.add (CommRing.add (CommRing.mul w1 y) (CommRing.mul w2 y))
+                        (CommRing.mul w3 (CommRing.sub y y3))))
+        (CommRing.neg
+          (CommRing.mul y3
+            (CommRing.add (CommRing.add (CommRing.mul w1 x)
+              (CommRing.mul w2 (CommRing.sub x (CommRing.ofInt 1))))
+              (CommRing.mul w3 (CommRing.sub x x3))))) at h
     rw [hx, hy, CommRing.mul_zero, CommRing.mul_zero, CommRing.neg_zero, CommRing.add_zero] at h
     exact (CommRing.sub_eq_zero_iff _ _).1 h
   · have h := ring_eq_of_norm env (.sub (.mul bW bL2) (.mul bY3 bW2))
                 (.sub (.mul bY3 bEqX) (.mul bX3 bEqY)) norm_bary_L2
-    dsimp [evalExpr, bW, bL2, bEqX, bEqY, bW1, bW2, bW3, bX, bY, bX3, bY3, env] at h
+    change CommRing.sub
+        (CommRing.mul (CommRing.add (CommRing.add w1 w2) w3)
+          (CommRing.sub (CommRing.mul x y3) (CommRing.mul x3 y)))
+        (CommRing.mul y3 w2) =
+      CommRing.sub
+        (CommRing.mul y3
+          (CommRing.add (CommRing.add (CommRing.mul w1 x)
+            (CommRing.mul w2 (CommRing.sub x (CommRing.ofInt 1))))
+            (CommRing.mul w3 (CommRing.sub x x3))))
+        (CommRing.mul x3
+          (CommRing.add (CommRing.add (CommRing.mul w1 y) (CommRing.mul w2 y))
+                        (CommRing.mul w3 (CommRing.sub y y3)))) at h
     rw [hx, hy, CommRing.mul_zero, CommRing.mul_zero, CommRing.sub,
         CommRing.neg_zero, CommRing.add_zero] at h
     exact (CommRing.sub_eq_zero_iff _ _).1 h
   · have h := ring_eq_of_norm env (.sub (.mul bW bL3) (.mul bY3 bW3)) bEqY norm_bary_L3
-    dsimp [evalExpr, bW, bL3, bEqY, bW1, bW2, bW3, bX, bY, bX3, bY3, env] at h
+    change CommRing.sub (CommRing.mul (CommRing.add (CommRing.add w1 w2) w3) y) (CommRing.mul y3 w3) =
+      CommRing.add (CommRing.add (CommRing.mul w1 y) (CommRing.mul w2 y))
+                   (CommRing.mul w3 (CommRing.sub y y3)) at h
     rw [hy] at h
     exact (CommRing.sub_eq_zero_iff _ _).1 h
 

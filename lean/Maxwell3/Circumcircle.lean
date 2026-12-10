@@ -25,6 +25,9 @@ Proves over ANY `CommRing R` (and `OrderedCommRing R`) with ZERO Mathlib and ZER
 
 namespace Maxwell3
 
+set_option maxRecDepth 200000
+set_option maxHeartbeats 2000000
+
 /-- Variables: 0: x, 1: y, 2: x3, 3: y3 -/
 private def cx  : PExpr := .var 0
 private def cy  : PExpr := .var 1

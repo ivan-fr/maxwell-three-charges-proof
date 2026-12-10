@@ -108,6 +108,10 @@ theorem maxwell3_equilibrium_count_le_4 (s : ChargeStratum) (nSaddles : Nat)
     (s = .smoothFold → countInClosureUPlus s + nSaddles = 3) ∧
     (s = .cuspA3     → countInClosureUPlus s + nSaddles = 2) ∧
     (s = .interior   → countInClosureUPlus s + nSaddles = 4) := by
-  cases s <;> simp only [countInClosureUPlus, indexInClosureUPlus] at hPH ⊢ <;> omega
+  cases s with
+  | exterior   => simp [countInClosureUPlus, indexInClosureUPlus] at hPH ⊢; exact ⟨by omega, by omega⟩
+  | smoothFold => simp [countInClosureUPlus, indexInClosureUPlus] at hPH ⊢; exact ⟨by omega, by omega⟩
+  | cuspA3     => simp [countInClosureUPlus, indexInClosureUPlus] at hPH ⊢; exact ⟨by omega, by omega⟩
+  | interior   => simp [countInClosureUPlus, indexInClosureUPlus] at hPH ⊢; exact ⟨by omega, by omega⟩
 
 end Maxwell3
