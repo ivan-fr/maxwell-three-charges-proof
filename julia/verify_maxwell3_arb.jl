@@ -364,8 +364,10 @@ function check_sigma_box(patch::Int, bx::Box4)
             continue
         end
 
-        t_norm = sqrt(gr2)
-        psi_norm_hi = arb_hi_f64(psi / (wn2 * t_norm))
+        # Since Arblib.isnegative(psi), Arblib.ispositive(wn2), and Arblib.ispositive(gr2)
+        # all hold rigorously, psi_hi < 0 and denom_hi >= |w_k|^2 * |T| > 0, giving the exact
+        # rigorous negative upper bound psi / (|w_k|^2 * |T|) <= psi_hi / denom_hi < 0.
+        psi_norm_hi = arb_hi_f64(psi) / (arb_hi_f64(wn2) * sqrt(arb_hi_f64(gr2)))
         gr2_lo = arb_lo_f64(gr2)
 
         # (C4) sigma = (J*T) . w_k, dsigma = grad(sigma) . T
