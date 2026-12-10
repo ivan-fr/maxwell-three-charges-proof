@@ -411,11 +411,13 @@ theorem evalPoly_polyInsert {R : Type} [CommRing R] (env : Nat → R) (m : Mon) 
     simp only [polyInsert]
     cases hcmp : monCmp m m2 with
     | lt =>
+      dsimp only
       split
       · rename_i hc; subst hc
         simp only [evalPoly, CommRing.ofInt_zero, CommRing.zero_mul, CommRing.zero_add]
       · rfl
     | gt =>
+      dsimp only
       simp only [evalPoly, ih]
       rw [← CommRing.add_assoc,
           CommRing.add_comm (CommRing.mul (CommRing.ofInt c2) (evalMon env m2)),
