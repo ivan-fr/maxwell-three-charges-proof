@@ -169,12 +169,12 @@ theorem blowup_factorization {R : Type} [CommRing R] (eps c s u eta : R) :
   have hL2' : evalExpr env5 buL2 =
       CommRing.mul (CommRing.mul eps (CommRing.mul eps s)) (evalExpr env5 bA) := by
     rw [hL2]
-    dsimp only [evalExpr, bEps, bS, env5]
+    dsimp [evalExpr, bEps, bS, env5]
     rw [CommRing.mul_assoc eps eps s]
   have hR3' : evalExpr env5 buR3s =
       CommRing.mul (CommRing.mul (CommRing.mul eps s) (CommRing.mul eps s)) (evalExpr env5 bR3) := by
     rw [hR3]
-    dsimp only [evalExpr, bEps, bS, env5]
+    dsimp [evalExpr, bEps, bS, env5]
     rw [CommRing.mul_swap_mid eps eps s s]
   dsimp only [pTwoTermExpr, evalExpr, env4, cx, cy, cx3, cy3,
               cL1, cL2, cL3, cr1s, cr2s, cr3s]

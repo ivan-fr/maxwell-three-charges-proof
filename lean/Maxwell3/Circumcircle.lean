@@ -168,7 +168,8 @@ theorem mixed_sign_vertex_exterior_negative {R : Type} [OrderedCommRing R]
   have h2r : OrderedCommRing.lt CommRing.zero (CommRing.mul (CommRing.ofInt 2) y3sq_rprod) :=
     OrderedCommRing.mul_pos _ _ h2pos hr
   have hterm1 : OrderedCommRing.lt (CommRing.mul (CommRing.ofInt (-2)) y3sq_rprod) CommRing.zero := by
-    have hneg : CommRing.ofInt (-2 : Int) = CommRing.neg (CommRing.ofInt 2) := CommRing.ofInt_neg 2
+    have hneg : (CommRing.ofInt (-2 : Int) : R) = CommRing.neg (CommRing.ofInt (2 : Int)) :=
+      CommRing.ofInt_neg 2
     rw [hneg, CommRing.neg_mul]
     exact OrderedCommRing.neg_lt_zero h2r
   have h9pos : OrderedCommRing.lt (CommRing.zero : R) (CommRing.ofInt 9) :=

@@ -352,12 +352,26 @@ theorem monCmp_eq_iff : ∀ m1 m2 : Mon, monCmp m1 m2 = .eq ↔ m1 = m2 := by
         subst heq
         simp [ih bs]
 
+def monInsert (x : Nat) : Mon → Mon
+  | []      => [x]
+  | y :: ys => if x ≤ y then x :: y :: ys else y :: monInsert x ys
+
+theorem evalMon_monInsert {R : Type} [CommRing R] (env : Nat → R) (x : Nat) :
+    ∀ m : Mon, evalMon env (monInsert x m) = CommRing.mul (env x) (evalMon env m) := by
+  intro m
+  induction m with
+  | nil =>
+    simp only [monInsert, evalMon]
+  | cons y ys ih =>
+    simp only [monInsert]
+    split
+    · rfl
+    · simp only [evalMon, ih]
+      rw [← CommRing.mul_assoc, CommRing.mul_comm (env y) (env x), CommRing.mul_assoc]
+
 def monMul : Mon → Mon → Mon
-  | [], m2 => m2
-  | a :: as, [] => a :: as
-  | a :: as, b :: bs =>
-    if a ≤ b then a :: monMul as (b :: bs)
-    else b :: monMul (a :: as) bs
+  | [], m2      => m2
+  | a :: as, m2 => monInsert a (monMul as m2)
 
 theorem evalMon_monMul {R : Type} [CommRing R] (env : Nat → R) :
     ∀ m1 m2 : Mon, evalMon env (monMul m1 m2) = CommRing.mul (evalMon env m1) (evalMon env m2) := by
@@ -368,27 +382,62 @@ theorem evalMon_monMul {R : Type} [CommRing R] (env : Nat → R) :
     simp only [monMul, evalMon, CommRing.one_mul]
   | cons a as ih1 =>
     intro m2
-    induction m2 with
-    | nil =>
-      simp only [monMul, evalMon, CommRing.mul_one]
-    | cons b bs ih2 =>
-      simp only [monMul]
+    simp only [monMul, evalMon_monInsert, ih1 m2, evalMon, CommRing.mul_assoc]
+
+def polyInsert (m : Mon) (c : Int) : Poly → Poly
+  | [] => if c = 0 then [] else [(m, c)]
+  | (m2, c2) :: rest =>
+    match monCmp m m2 with
+    | .lt => if c = 0 then (m2, c2) :: rest else (m, c) :: (m2, c2) :: rest
+    | .gt => (m2, c2) :: polyInsert m c rest
+    | .eq =>
+      let nc := c + c2
+      if nc = 0 then rest else (m2, nc) :: rest
+
+theorem evalPoly_polyInsert {R : Type} [CommRing R] (env : Nat → R) (m : Mon) (c : Int) :
+    ∀ q : Poly, evalPoly env (polyInsert m c q) =
+      CommRing.add (CommRing.mul (CommRing.ofInt c) (evalMon env m)) (evalPoly env q) := by
+  intro q
+  induction q with
+  | nil =>
+    simp only [polyInsert]
+    split
+    · rename_i hc; subst hc
+      simp only [evalPoly, CommRing.ofInt_zero, CommRing.zero_mul, CommRing.zero_add]
+    · simp only [evalPoly]
+  | cons t rest ih =>
+    cases t with
+    | mk m2 c2 =>
+    simp only [polyInsert]
+    cases hcmp : monCmp m m2 with
+    | lt =>
       split
-      · simp only [evalMon, ih1 (b :: bs), CommRing.mul_assoc]
-      · simp only [evalMon, ih2]
-        rw [← CommRing.mul_assoc (env b), CommRing.mul_comm (env b), CommRing.mul_assoc]
+      · rename_i hc; subst hc
+        simp only [evalPoly, CommRing.ofInt_zero, CommRing.zero_mul, CommRing.zero_add]
+      · rfl
+    | gt =>
+      simp only [evalPoly, ih]
+      rw [← CommRing.add_assoc,
+          CommRing.add_comm (CommRing.mul (CommRing.ofInt c2) (evalMon env m2)),
+          CommRing.add_assoc]
+    | eq =>
+      have hm : m = m2 := (monCmp_eq_iff m m2).1 hcmp
+      subst hm
+      dsimp only
+      split
+      · rename_i hzero
+        simp only [evalPoly]
+        rw [← CommRing.add_assoc]
+        have hsum : CommRing.add (CommRing.mul (CommRing.ofInt c) (evalMon env m))
+                                 (CommRing.mul (CommRing.ofInt c2) (evalMon env m)) = CommRing.zero := by
+          rw [← CommRing.right_distrib, ← CommRing.ofInt_add, hzero, CommRing.ofInt_zero, CommRing.zero_mul]
+        rw [hsum, CommRing.zero_add]
+      · simp only [evalPoly]
+        rw [CommRing.ofInt_add, CommRing.right_distrib, CommRing.add_assoc]
 
 def polyAdd : Poly → Poly → Poly
-  | [], q => q
-  | p, [] => p
-  | (m1, c1) :: ps, (m2, c2) :: qs =>
-    match monCmp m1 m2 with
-    | .lt => (m1, c1) :: polyAdd ps ((m2, c2) :: qs)
-    | .gt => (m2, c2) :: polyAdd ((m1, c1) :: ps) qs
-    | .eq =>
-      let c := c1 + c2
-      if c = 0 then polyAdd ps qs
-      else (m1, c) :: polyAdd ps qs
+  | [], q            => q
+  | (m, c) :: ps, q  => polyInsert m c (polyAdd ps q)
 
 theorem evalPoly_polyAdd {R : Type} [CommRing R] (env : Nat → R) :
     ∀ p q : Poly, evalPoly env (polyAdd p q) = CommRing.add (evalPoly env p) (evalPoly env q) := by
@@ -397,39 +446,11 @@ theorem evalPoly_polyAdd {R : Type} [CommRing R] (env : Nat → R) :
   | nil =>
     intro q
     simp only [polyAdd, evalPoly, CommRing.zero_add]
-  | cons t1 ps ih1 =>
-    cases t1 with
-    | mk m1 c1 =>
+  | cons t ps ih =>
+    cases t with
+    | mk m c =>
     intro q
-    induction q with
-    | nil =>
-      simp only [polyAdd, evalPoly, CommRing.add_zero]
-    | cons t2 qs ih2 =>
-      cases t2 with
-      | mk m2 c2 =>
-      simp only [polyAdd]
-      cases hcmp : monCmp m1 m2 with
-      | lt =>
-        simp only [evalPoly, ih1 ((m2, c2) :: qs), CommRing.add_assoc]
-      | gt =>
-        simp only [evalPoly, ih2]
-        rw [← CommRing.add_assoc, CommRing.add_comm (CommRing.mul (CommRing.ofInt c2) (evalMon env m2)),
-            CommRing.add_assoc]
-      | eq =>
-        have hm : m1 = m2 := (monCmp_eq_iff m1 m2).1 hcmp
-        subst hm
-        dsimp only
-        split
-        · rename_i hzero
-          rw [ih1 qs]
-          simp only [evalPoly]
-          rw [CommRing.add_swap_mid]
-          have hsum : CommRing.add (CommRing.mul (CommRing.ofInt c1) (evalMon env m1))
-                                   (CommRing.mul (CommRing.ofInt c2) (evalMon env m1)) = CommRing.zero := by
-            rw [← CommRing.right_distrib, ← CommRing.ofInt_add, hzero, CommRing.ofInt_zero, CommRing.zero_mul]
-          rw [hsum, CommRing.zero_add]
-        · simp only [evalPoly, ih1 qs]
-          rw [CommRing.ofInt_add, CommRing.right_distrib, CommRing.add_swap_mid]
+    simp only [polyAdd, evalPoly_polyInsert, ih q, evalPoly, CommRing.add_assoc]
 
 def polyNeg : Poly → Poly
   | []             => []

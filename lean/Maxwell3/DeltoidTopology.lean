@@ -102,7 +102,7 @@ def indexInClosureUPlus : ChargeStratum → Int
     - interior:    `4` (1 minimum + 3 saddles)
     and in EVERY case `totalEquilibria <= 4`. -/
 theorem maxwell3_equilibrium_count_le_4 (s : ChargeStratum) (nSaddles : Nat)
-    (hPH : indexInClosureUPlus s - Int.ofNat nSaddles = -2) :
+    (hPH : indexInClosureUPlus s - (nSaddles : Int) = -2) :
     countInClosureUPlus s + nSaddles ≤ 4 ∧
     (s = .exterior   → countInClosureUPlus s + nSaddles = 2) ∧
     (s = .smoothFold → countInClosureUPlus s + nSaddles = 3) ∧
