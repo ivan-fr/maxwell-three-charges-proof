@@ -56,7 +56,7 @@ theorem mul_zero (a : R) : mul a zero = zero := by
     rw [← left_distrib, zero_add]
   have h2 : add (add (mul a zero) (mul a zero)) (neg (mul a zero)) = add (mul a zero) (neg (mul a zero)) := by
     rw [h1]
-  rw [add_assoc, add_neg, add_zero, add_neg] at h2
+  rw [add_assoc, add_neg, add_zero] at h2
   exact h2
 
 theorem zero_mul (a : R) : mul zero a = zero := by
@@ -260,7 +260,7 @@ theorem ofInt_pos_succ (n : Nat) : lt (CommRing.zero : R) (CommRing.ofInt (Int.o
     rw [h1, CommRing.ofInt_one]
     exact zero_lt_one
   | succ k ih =>
-    have hk : Int.ofNat (k + 2) = Int.ofNat (k + 1) + 1 := by omega
+    have hk : Int.ofNat (k + 2) = Int.ofNat (k + 1) + 1 := rfl
     rw [hk, CommRing.ofInt_add, CommRing.ofInt_one]
     exact add_pos ih zero_lt_one
 
@@ -376,7 +376,7 @@ theorem evalMon_monMul {R : Type} [CommRing R] (env : Nat → R) :
       split
       · simp only [evalMon, ih1 (b :: bs), CommRing.mul_assoc]
       · simp only [evalMon, ih2]
-        rw [← CommRing.mul_assoc (env b), CommRing.mul_comm (env b) (env a), CommRing.mul_assoc]
+        rw [← CommRing.mul_assoc (env b), CommRing.mul_comm (env b), CommRing.mul_assoc]
 
 def polyAdd : Poly → Poly → Poly
   | [], q => q
@@ -472,8 +472,8 @@ theorem evalPoly_polyScaleTerm {R : Type} [CommRing R] (env : Nat → R) (m : Mo
                                 (CommRing.mul (CommRing.ofInt c2) (evalMon env m2)) = CommRing.zero := by
         rw [CommRing.mul_swap_mid, ← CommRing.ofInt_mul, hzero, CommRing.ofInt_zero, CommRing.zero_mul]
       rw [hterm, CommRing.zero_add]
-    · rw [evalPoly_polyAdd, ih, evalPoly, evalPoly, CommRing.add_zero, evalMon_monMul,
-          CommRing.ofInt_mul, CommRing.left_distrib, CommRing.mul_swap_mid]
+    · simp only [evalPoly_polyAdd, ih, evalPoly, CommRing.add_zero, evalMon_monMul,
+                 CommRing.ofInt_mul, CommRing.left_distrib, CommRing.mul_swap_mid]
 
 def polyMul : Poly → Poly → Poly
   | [], _ => []
@@ -490,7 +490,7 @@ theorem evalPoly_polyMul {R : Type} [CommRing R] (env : Nat → R) :
     cases t with
     | mk m c =>
     intro q
-    simp only [polyMul, evalPoly_polyAdd, evalPoly_polyScaleTerm, ih qs, evalPoly, CommRing.right_distrib]
+    simp only [polyMul, evalPoly_polyAdd, evalPoly_polyScaleTerm, ih q, evalPoly, CommRing.right_distrib]
 
 def norm : PExpr → Poly
   | .const c   => if c = 0 then [] else [([], c)]

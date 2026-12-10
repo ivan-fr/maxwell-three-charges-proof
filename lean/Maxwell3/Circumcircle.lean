@@ -1,3 +1,5 @@
+import Maxwell3.RingNorm
+
 /-!
 # The Exact Circumcircle & Central-Angle Identity + Mixed-Sign Vertex-Exterior Theorem
 
@@ -20,8 +22,6 @@ Proves over ANY `CommRing R` (and `OrderedCommRing R`) with ZERO Mathlib and ZER
    we have `P_Delta < 0` strictly (hence `det(H_2D) < 0`: ZERO extrema and ZERO fold
    bifurcations in all three vertex-exterior sectors for EVERY triangle in R^2).
 -/
-
-import Maxwell3.RingNorm
 
 namespace Maxwell3
 

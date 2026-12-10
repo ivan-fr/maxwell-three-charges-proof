@@ -1,3 +1,5 @@
+import Maxwell3
+
 /-!
 # Strict Kernel Axiom Audit (`CheckAxioms.lean`)
 
@@ -5,8 +7,6 @@ Verifies that EVERY master theorem in `Maxwell3` depends ONLY on the standard
 Lean 4 foundational axioms (`propext`, `Classical.choice`, `Quot.sound` — or empty!),
 with ZERO `sorryAx`, ZERO `Lean.ofReduceBool`, ZERO `Lean.trustCompiler`, and ZERO Mathlib.
 -/
-
-import Maxwell3
 
 #print axioms Maxwell3.ring_eq_of_norm
 #print axioms Maxwell3.coplanarity_elim_w2

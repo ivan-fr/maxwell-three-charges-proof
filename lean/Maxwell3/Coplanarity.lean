@@ -1,3 +1,5 @@
+import Maxwell3.RingNorm
+
 /-!
 # Coplanarity and Barycentric Proportionality for Three Point Charges
 
@@ -14,8 +16,6 @@ Proves purely algebraically over ANY `CommRing R` (in particular `R = Real`):
    with `z = 0`, equilibrium implies `W * L1 = y3 * w1`, `W * L2 = y3 * w2`, `W * L3 = y3 * w3`
    where `W = w1 + w2 + w3`.
 -/
-
-import Maxwell3.RingNorm
 
 namespace Maxwell3
 

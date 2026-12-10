@@ -1,3 +1,5 @@
+import Maxwell3.Circumcircle
+
 /-!
 # Exact Algebraic Blow-Up Factorization, Universal Compact Enclosure, and Closed-Form Basepoint
 
@@ -21,8 +23,6 @@ Proves in pure-kernel Lean 4 (zero Mathlib, zero `sorry`, zero `native_decide`):
    - `basepoint_cusp_factor`: exact 3-cusp factorization `(eta-1)*(3*eta-2)*(12*eta-5)`
    - `basepoint_psi0_factor`: exact negative curvature invariant factorization at `mu_0`.
 -/
-
-import Maxwell3.Circumcircle
 
 namespace Maxwell3
 

@@ -1,3 +1,5 @@
+import Maxwell3.RingNorm
+
 /-!
 # 3-Cusped Concave Deltoid Separation Arithmetic & Poincaré–Hopf Equilibrium Bound (6 -> 4)
 
@@ -17,8 +19,6 @@ Formalizes in pure-kernel Lean 4 (zero Mathlib, zero `sorry`, zero `native_decid
    equilibria across ALL FOUR strata of `R^2` (exterior, smooth fold, A3 cusp, interior),
    from the 2D Poincaré–Hopf index balance `sum ind(-grad V) = -2` and `M <= 1`.
 -/
-
-import Maxwell3.RingNorm
 
 namespace Maxwell3
 

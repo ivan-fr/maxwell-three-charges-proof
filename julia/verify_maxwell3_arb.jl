@@ -31,9 +31,7 @@ const ARB_THREE = Arb(3; prec=PREC)
 const ARB_NINE = Arb(9; prec=PREC)
 
 @inline function arb_iv(lo::Float64, hi::Float64)::Arb
-    res = Arb(; prec=PREC)
-    Arblib.set_interval_arf!(res, Arf(lo; prec=PREC), Arf(hi; prec=PREC))
-    return res
+    Arb((Arf(lo; prec=PREC), Arf(hi; prec=PREC)); prec=PREC)
 end
 
 @inline function arb_pt(x::Float64)::Arb
@@ -46,9 +44,7 @@ end
     lo = alo > blo ? alo : blo
     hi = ahi < bhi ? ahi : bhi
     lo <= hi || error("FATAL: empty Arb intersection!")
-    res = Arb(; prec=PREC)
-    Arblib.set_interval_arf!(res, lo, hi)
-    return res
+    Arb((lo, hi); prec=PREC)
 end
 
 @inline function arb_lo_f64(a::Arb)::Float64
