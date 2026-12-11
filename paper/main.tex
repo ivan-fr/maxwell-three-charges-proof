@@ -10,7 +10,7 @@
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
 \hypersetup{
-  pdftitle={Proof of Maxwell's Conjecture for Three Positive Point Charges},
+  pdftitle={A Machine-Checked Proof of Maxwell's Conjecture for Three Positive Point Charges},
   pdfauthor={Ivan Besevic (Independent Researcher)}
 }
 
@@ -35,7 +35,7 @@
 \newcommand{\sgn}{\operatorname{sgn}}
 \newcommand{\wind}{\operatorname{wind}}
 
-\title{\textbf{Proof of Maxwell's Conjecture for Three Positive Point Charges}}
+\title{\textbf{A Machine-Checked Proof of Maxwell's Conjecture\\for Three Positive Point Charges\\via Circumcircle Blow-Up and Deltoid Caustics}}
 
 \author{Ivan Besevic\\
   \small Independent Researcher\\
@@ -49,18 +49,18 @@
 \begin{abstract}
 In 1873, James Clerk Maxwell conjectured in \emph{A Treatise on Electricity and Magnetism}
 that the electrostatic potential $V(x) = \sum_{i=1}^n q_i \|x - p_i\|^{-1}$ of $n$ point
-charges in $\R^3$ has at most $(n-1)^2$ isolated equilibrium points. While recent
-constructions have disproved the bound $(n-1)^2$ for $n = 4$ (Kintali, 2026: $11 > 9$)
-and $n = 5$ (Arathoon--Ball--Kvalheim, 2026: $24 > 16$), the foundational case $n = 3$
-remained open, with the best known upper bound recently sharpened from $12$
-(Gabrielov--Novikov--Shapiro, 2007) to $6$ (Gabrielov--Novikov--Novikov--Shapiro,
-July 2026).
+charges in $\R^3$ has at most $(n-1)^2$ isolated equilibrium points. Recent constructions
+disproved $(n-1)^2$ for $n = 4$ (Kintali, 2026: $11 > 9$) and $n = 5$
+(Arathoon--Ball--Kvalheim, July 2026: $24 > 16$). For $n = 3$, the classical upper bound
+of $12$ (Gabrielov--Novikov--Shapiro, 2007) was sharpened on arXiv to $6$
+(Gabrielov--Novikov--Novikov--Shapiro, July 2026), and in an August 2026 preprint Kintali
+gave an analytical proof of the sharp bound $M(3) = 4$ for arbitrary nonzero real charges.
 
-We resolve Maxwell's conjecture completely for $n = 3$ positive point charges, proving
-the sharp bound $\#\{x \in \R^3 \setminus \{p_1, p_2, p_3\} : \nabla V(x) = 0\} \le 4$
-for every non-collinear configuration of three positive charges $q_1, q_2, q_3 > 0$,
-including all degenerate fold and cusp configurations, and classifying all four
-bifurcation strata (with exact counts $2$, $3$, $2$, and $4$).
+Here we present an independent, \emph{machine-checked} proof of the sharp bound
+$\#\{x \in \R^3 \setminus \{p_1, p_2, p_3\} : \nabla V(x) = 0\} \le 4$ for every
+non-collinear configuration of three positive charges $q_1, q_2, q_3 > 0$, including all
+degenerate fold and cusp configurations, together with a complete classification of all
+four bifurcation strata (with exact counts $2$, $3$, $2$, and $4$).
 
 Our proof eliminates all charge parameters via the rational logarithmic barycentric map
 $F_\Delta : \intr(\Delta) \to \R^2$, whose Jacobian determinant satisfies an exact
@@ -111,9 +111,18 @@ charges the equilateral configuration with equal positive charges yields $4 = (3
 equilibria (one in-plane local minimum and three in-plane saddles), and no configuration
 with $5$ or more equilibria has ever been found. Gabrielov, Novikov, and
 Shapiro~\cite{GNS2007} established the first explicit finite upper bound of $12$ for
-$n = 3$ non-collinear charges; very recently, Gabrielov, Novikov, Novikov, and
-Shapiro~\cite{GNNS2026} improved this bound from $12$ to $6$, leaving the gap between $4$
-and $6$ as the central open case of Maxwell's conjecture.
+$n = 3$ non-collinear charges; in July 2026, Gabrielov, Novikov, Novikov, and
+Shapiro~\cite{GNNS2026} improved this arXiv bound from $12$ to $6$, and in an August 2026
+preprint Kintali~\cite{Kintali2026Sharp} gave an analytical proof of the sharp bound
+$M(3) = 4$ for arbitrary nonzero real charges via a projective charge map, four elliptic
+discs, a Lami identity, and anti-periodic support envelopes.
+
+In this paper we present an independent, \emph{machine-checked} proof for $n = 3$ positive
+point charges via our exact circumcircle/central-angle identity, an algebraic blow-up
+compactification of the triangle moduli space, an elementary $3$-cusped concave deltoid
+separation theorem, and triple independent machine certification (pure-kernel Lean~4.36.0
+with zero Mathlib, standalone C99 IEEE-754 outward-rounded interval arithmetic, and
+independent Julia/FLINT-Arb ball arithmetic).
 
 \begin{theorem}[Main Theorem: Maxwell's Conjecture for $n = 3$ Positive Charges]\label{thm:main}
 Let $p_1, p_2, p_3 \in \R^3$ be three non-collinear points and let $q_1, q_2, q_3 > 0$ be
@@ -713,6 +722,11 @@ Proc.\ Lond.\ Math.\ Soc.\ (3) \textbf{95} (2007), no.~2, 443--472.
 S.~Kintali,
 \emph{A counterexample to Maxwell's conjecture for four point charges},
 preprint, 2026.
+
+\bibitem{Kintali2026Sharp}
+S.~Kintali,
+\emph{A Sharp Maxwell Bound for Three Point Charges},
+preprint, August 2026.
 
 \bibitem{ABK2026}
 P.~Arathoon, G.~Ball, and M.~D.~Kvalheim,

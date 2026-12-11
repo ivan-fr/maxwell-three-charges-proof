@@ -1,4 +1,4 @@
-# Proof of Maxwell's Conjecture for Three Positive Point Charges
+# A Machine-Checked Proof of Maxwell's Conjecture for Three Positive Point Charges
 
 [![CI](https://github.com/ivan-fr/maxwell-three-charges-proof/actions/workflows/ci.yml/badge.svg)](https://github.com/ivan-fr/maxwell-three-charges-proof/actions/workflows/ci.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25069237.svg)](https://doi.org/10.5281/zenodo.25069237)
@@ -10,9 +10,7 @@
 
 ## Main Result
 
-We prove **Maxwell's Conjecture (1873) for $n = 3$ positive point charges**, sharpening the
-July 2026 bound of Gabrielov--Novikov--Novikov--Shapiro (`arXiv:2607.28785`) from **`6`**
-down to the exact sharp bound **`4`**:
+We present an **independent, triple-certified, machine-checked proof** of **Maxwell's Conjecture (1873) for $n = 3$ positive point charges** (sharpening the July 2026 arXiv bound of Gabrielov--Novikov--Novikov--Shapiro `arXiv:2607.28785` from `6` to `4`, and complementing Shiva Kintali's August 2026 analytical preprint *A Sharp Maxwell Bound for Three Point Charges* via a completely independent circumcircle blow-up, 3-cusped deltoid separation, and machine-verified proof):
 
 > **Theorem.** For every non-collinear triple of points $p_1, p_2, p_3 \in \mathbb{R}^3$
 > and every triple of positive charges $q_1, q_2, q_3 > 0$, the Coulomb potential

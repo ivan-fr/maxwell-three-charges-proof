@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this proof or verification software, please cite it as below."
-title: "Proof of Maxwell's Conjecture for Three Positive Point Charges"
+title: "A Machine-Checked Proof of Maxwell's Conjecture for Three Positive Point Charges via Circumcircle Blow-Up and Deltoid Caustics"
 version: "1.0.0"
 date-released: "2026-12-10"
 license: MIT
